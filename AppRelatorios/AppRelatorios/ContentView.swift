@@ -5,6 +5,7 @@
 //  Created by coltec on 14/05/26.
 //
 
+import Foundation
 import SwiftUI
 
 struct ContentView: View {
