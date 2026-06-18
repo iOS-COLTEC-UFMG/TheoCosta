@@ -17,6 +17,7 @@
 		2285E8A32FB687CA0074D0EE /* Tarefa.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2285E8A22FB687CA0074D0EE /* Tarefa.swift */; };
 		2285E8A52FB6888C0074D0EE /* TarefaRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2285E8A42FB6888C0074D0EE /* TarefaRow.swift */; };
 		2285E8A72FB688F00074D0EE /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2285E8A62FB688F00074D0EE /* HomeView.swift */; };
+		22BA59F22FC8B952006ABA10 /* GerenciadorTarefas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22BA59F12FC8B948006ABA10 /* GerenciadorTarefas.swift */; };
 		22C5B0CE2FBF907A00534C7E /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22C5B0CD2FBF907A00534C7E /* LoginView.swift */; };
 		22C5B0D02FBF910F00534C7E /* NovaTarefaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22C5B0CF2FBF910F00534C7E /* NovaTarefaView.swift */; };
 		22C5B0D22FBF914000534C7E /* CalendarioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22C5B0D12FBF914000534C7E /* CalendarioView.swift */; };
@@ -54,6 +55,7 @@
 		2285E8A22FB687CA0074D0EE /* Tarefa.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tarefa.swift; sourceTree = "<group>"; };
 		2285E8A42FB6888C0074D0EE /* TarefaRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TarefaRow.swift; sourceTree = "<group>"; };
 		2285E8A62FB688F00074D0EE /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		22BA59F12FC8B948006ABA10 /* GerenciadorTarefas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GerenciadorTarefas.swift; sourceTree = "<group>"; };
 		22C5B0CD2FBF907A00534C7E /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
 		22C5B0CF2FBF910F00534C7E /* NovaTarefaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NovaTarefaView.swift; sourceTree = "<group>"; };
 		22C5B0D12FBF914000534C7E /* CalendarioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarioView.swift; sourceTree = "<group>"; };
@@ -159,6 +161,7 @@
 		2285E8AA2FB689F60074D0EE /* Model */ = {
 			isa = PBXGroup;
 			children = (
+				22BA59F12FC8B948006ABA10 /* GerenciadorTarefas.swift */,
 				2285E8A22FB687CA0074D0EE /* Tarefa.swift */,
 			);
 			path = Model;
@@ -296,6 +299,7 @@
 			files = (
 				22C5B0D42FBF925100534C7E /* RelatorioView.swift in Sources */,
 				22C5B0CE2FBF907A00534C7E /* LoginView.swift in Sources */,
+				22BA59F22FC8B952006ABA10 /* GerenciadorTarefas.swift in Sources */,
 				2285E87B2FB6872F0074D0EE /* ContentView.swift in Sources */,
 				22C5B0D02FBF910F00534C7E /* NovaTarefaView.swift in Sources */,
 				2285E8A52FB6888C0074D0EE /* TarefaRow.swift in Sources */,

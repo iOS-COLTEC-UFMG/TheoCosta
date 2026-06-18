@@ -8,11 +8,17 @@
 import Foundation
 import SwiftUI
 
+
 @main
 struct AppRelatoriosApp: App {
+
+    @StateObject var gerenciador = GerenciadorTarefas()
+    
     var body: some Scene {
         WindowGroup {
             LoginView()
+            
+                .environmentObject(gerenciador)
         }
     }
 }

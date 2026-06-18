@@ -7,34 +7,44 @@
 
 import Foundation
 import SwiftUI
+import Charts
+
 
 struct RelatorioView: View {
-    @State private var tipoRelatorio = "Selecione um período"
+    @EnvironmentObject var gerenciador: GerenciadorTarefas
+    
+    @State private var tipoRelatorio = "Semanal"
     
     var body: some View {
         VStack(spacing: 20) {
-            Text("Relatórios de Desempenho").font(.title2).bold()
+            Text("Meu Desempenho")
+                .font(.largeTitle)
+                .bold()
+                .padding(.top)
             
-            HStack {
-                Button("Diário") { tipoRelatorio = "Relatório Diário" }
-                Button("Semanal") { tipoRelatorio = "Relatório Semanal" }
-                Button("Mensal") { tipoRelatorio = "Relatório Mensal" }
+        
+            Picker("Período", selection: $tipoRelatorio) {
+                Text("Diário").tag("Diário")
+                Text("Semanal").tag("Semanal")
+                Text("Mensal").tag("Mensal")
             }
-            .buttonStyle(.bordered)
+            .pickerStyle(SegmentedPickerStyle())
+            .padding(.horizontal)
             
-            Divider()
-            
-            VStack {
-                Text(tipoRelatorio).font(.headline)
-                RoundedRectangle(cornerRadius: 20)
-                    .fill(Color.blue.opacity(0.1))
-                    .frame(height: 200)
-                    .overlay(Text("Gráfico de Progresso").foregroundColor(.blue))
+            Chart {
+                ForEach(gerenciador.obterDadosGrafico(periodo: tipoRelatorio), id: \.rotulo) { item in
+                    BarMark(
+                        x: .value("Período", item.rotulo),
+                        y: .value("Tarefas Concluídas", item.quantidade)
+                    )
+                    .foregroundStyle(.blue.gradient)
+                    .cornerRadius(5)
+                }
             }
+            .frame(height: 300)
             .padding()
             
             Spacer()
         }
-        .padding()
     }
 }

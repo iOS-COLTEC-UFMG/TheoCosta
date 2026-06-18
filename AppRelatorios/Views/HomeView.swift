@@ -1,50 +1,71 @@
 //
-//  HomeView.swift
-//  AppRelatorios
+//   HomeView.swift
+//   AppRelatorios
 //
-//  Created by coltec on 14/05/26.
+//   Created by coltec on 14/05/26.
 //
-
 
 import Foundation
 import SwiftUI
 
-
 struct HomeView: View {
-    let tarefas = [
-        Tarefa(id: 1, titulo: "Estudar Swift", categoria: "IOS", corNome: "blue"),
-        Tarefa(id: 2, titulo: "Fazer atividade", categoria: "COLTEC", corNome: "orange"),
-        Tarefa(id: 3, titulo: "Revisar aula", categoria: "PROVA", corNome: "gray")
-    ]
+    @EnvironmentObject var gerenciador: GerenciadorTarefas
+    @State private var abaSelecionada = 1
     
     var body: some View {
-        TabView {
-            NavigationStack {
-                List(tarefas) { tarefa in
-                    TarefaRow(tarefa: tarefa)
-                        .listRowSeparator(.hidden)
-                }
-                .listStyle(PlainListStyle())
-                .navigationTitle("Minhas Tarefas")
-                .toolbar {
-                    NavigationLink(destination: NovaTarefaView()) {
-                        Image(systemName: "plus.circle.fill").font(.title)
+        TabView(selection: $abaSelecionada) {
+            Group {
+                if gerenciador.tarefas.isEmpty {
+                    VStack(spacing: 15) {
+                        Image(systemName: "tray.and.arrow.down")
+                            .font(.largeTitle)
+                            .foregroundColor(.gray)
+                        Text("Nenhuma tarefa por aqui!")
+                            .font(.headline)
+                            .foregroundColor(.gray)
                     }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else {
+                    List(gerenciador.tarefas) { tarefa in
+                        TarefaRow(tarefa: tarefa)
+                            .listRowSeparator(.hidden)
+                    }
+                    .listStyle(PlainListStyle())
                 }
             }
-            .tabItem {
-                Label("Tarefas", systemImage: "checklist")
-            }
-    
+            .tabItem { Label("Tarefas", systemImage: "checklist") }
+            .tag(1)
+            
             CalendarioView()
-                .tabItem {
-                    Label("Calendário", systemImage: "calendar")
-                }
+                .tabItem { Label("Calendário", systemImage: "calendar") }
+                .tag(2)
             
             RelatorioView()
-                .tabItem {
-                    Label("Relatórios", systemImage: "chart.bar.fill")
+                .tabItem { Label("Relatórios", systemImage: "chart.bar.fill") }
+                .tag(3)
+        }
+        .navigationTitle(tituloDaAba)
+        .navigationBarBackButtonHidden(true)
+        .toolbar {
+            if abaSelecionada == 1 {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    NavigationLink(destination: NovaTarefaView()) {
+                        Image(systemName: "plus.circle.fill")
+                            .font(.title)
+                            .foregroundColor(.blue)
+                    }
+                    .accessibilityLabel("Adicionar nova tarefa")
                 }
+            }
+        }
+    }
+    
+    var tituloDaAba: String {
+        switch abaSelecionada {
+        case 1: return "Minhas Tarefas"
+        case 2: return "Calendário"
+        case 3: return "Relatórios"
+        default: return "Tarefas"
         }
     }
 }
